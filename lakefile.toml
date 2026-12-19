@@ -1,0 +1,6 @@
+name = "grambase"
+defaultTargets = ["GramObstructions", "Audit"]
+[[lean_lib]]
+name = "GramObstructions"
+[[lean_lib]]
+name = "Audit"

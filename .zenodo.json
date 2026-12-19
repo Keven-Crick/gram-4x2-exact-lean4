@@ -1,0 +1,23 @@
+{
+  "title": "Exact General-Product Complexity g(4, 2) = 10 for Recursive Block-Gram Multiplication in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Pure-core Lean 4.37.0 formalization (Init only, zero Mathlib, zero sorry, zero native_decide; 54 Lean files, 141/141 public theorems audited under strictly standard axioms on both x86_64 and aarch64 with fresh kernel replay and identical pp.all statement hashes) establishing the exact general-product complexity g(4, 2) = 10 in the exact non-commutative arbitrary-block-size pure Gram model over every infinite field in which -1 is not a square (exactNoRootWith14), hence over every ordered field (exactOrderedWith14) and the rationals (exactRat), paired with a kernel-checked strictly ternary (10, 14) integer upper certificate (scheme42With14, scheme42With14_ternary) verified independently across all 1,024 ordered letter-pair coefficients. The lower bound counts general products only (arbitrary finite recursive squares, arbitrary field coefficients) and proves no square-count optimality, no 4 x 4 result, no characteristic-2 bound, no border-rank obstruction, and no runtime claim; over fields of characteristic != 2 containing sqrt(-1) (such as Q(i)), nine-product schemes exist. Credits: Yang (arXiv:2612.24224v1, Lemma 4.1 skew reduction and signature lower bound >= 9, so the lower-bound contribution here is the +1 step from 9 to 10); Hashimoto (doi:10.5281/zenodo.24715241, pure Gram model); Abo-Wan (LAA 2013), Daleo-Hauenstein-Oeding (arXiv:1408.2105v3), Dumas-Pernet-Sedoglavic (JSC 2023 / arXiv:2001.04109v4), Artin-Schreier (1927), and Khoruzhii-Gelss-Pokutta (arXiv:2511.10786v2). Keven Crick authored GramObstructions and the (10, 18) scheme and, separately, the (10, 14) table (Gram42.Table.ten). The framework, saturation, partner, and cut steps reflect independent concurrent development while ConnectedSupport integration followed inspection of selected source excerpts. Priority is unassessed.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "block Gram multiplication",
+    "bilinear complexity",
+    "second compound matrix",
+    "skew-symmetric forms",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

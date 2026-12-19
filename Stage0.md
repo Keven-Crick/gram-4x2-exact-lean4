@@ -1,0 +1,15 @@
+# Stage 0 · 2026-12-19 UTC
+
+**OVERLAP-MUST-CITE, with coverage gaps. Priority is unassessed.** This refresh screened the exact 4 × 2 pure Gram coefficient model, using public generic literature terms and read-only sources. The internal intake itself overlaps directly and is credited explicitly. The accessible public hits established adjacent work and components. The checked material supplied no further exact result in this model.
+
+| Source | Actual coverage |
+| --- | --- |
+| News_Feed | Scanned the internal `library/index.jsonl` for the two arXiv IDs, Hashimoto's record ID, rectangular Gram, and GramObstructions. One contextual index hit was the masked 4 × 4 × 4 rank search. Queried `data/news.db` read-only by the three IDs in URLs and title terms for matrix by its transpose. It returned the Yang Gram-18 row. These queries are narrower than a semantic body search. |
+| arXiv | Queried the unbounded date range in both relevance and submission-date order for all-field “block Gram” or “Gram-18”, or title “matrix by its transpose”. The API reported 22 entries in either order. The titles included Yang and earlier Strassen-based transpose multiplication. Checked the primary abstracts for Yang and Khoruzhii–Gelß–Pokutta. This was phrase-based coverage, not an exhaustive full-text audit. [Yang](https://arxiv.org/abs/2612.24224v1) [Khoruzhii–Gelß–Pokutta](https://arxiv.org/abs/2511.10786v2) |
+| Zenodo | Used the read-only records API sorted by most recent. Exact phrase queries returned six “block Gram” hits outside the target, zero “GramScheme” hits, zero “Gram-18” hits and one “symmetric rank-k” hit, Hashimoto. The API confirmed the title of record 24715241. Model details and table pointers were checked against the full record. [Hashimoto](https://doi.org/10.5281/zenodo.24715241) |
+| Public math formalization registries | Checked public Lean 4 math formalization indexes; no hits for GramScheme, Gram-18, matrix by its transpose, rectangular block Gram or symmetric rank-k. |
+| Erdős Problems | Read the raw problems YAML (23,254 lines) and applied the same phrases. No hits. The separate public site was blocked by the browser. [Repository data](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) |
+| GitHub Lean and Palomar | GitHub repository metadata search for GramObstructions or GramScheme with Lean as language returned zero. Public indexed exact-name searches supplied no match. Full GitHub code search was not covered. The fresh Palomar page did not load. The frozen intake's dated Palomar record remains historical evidence and uses a separate search snapshot. |
+| OEIS | The exact-topic JSON endpoint returned a browser challenge, so author and extension fields could not be screened. |
+
+Additional historical literature checks cover for classical ingredients, Segre–Grassmann rank, square-grid constructions, and mixed triangular recursion. Those checks are distinct from this refresh. See [Provenance.md](Provenance.md) for attribution and scope.

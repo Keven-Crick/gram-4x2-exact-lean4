@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Exact General-Product Complexity g(4, 2) = 10 for Recursive Block-Gram Multiplication in Lean 4"
+message: "If you use this software or formalization, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Crick
+    given-names: Keven
+    email: kevencrick@icloud.com
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: Independent Researcher
+version: "1.0.0"
+date-released: "2026-12-19"
+license: Apache-2.0
+doi: 10.5281/zenodo.25416093
+repository-code: "https://github.com/Keven-Crick/gram-4x2-exact-lean4"

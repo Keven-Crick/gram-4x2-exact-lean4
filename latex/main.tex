@@ -1,0 +1,182 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Exact General-Product Complexity g(4, 2) = 10 for Recursive Block-Gram Multiplication in Lean 4},
+  pdfauthor={Keven Crick},
+  pdfsubject={Block Gram Multiplication, Bilinear Complexity, Mixed Second Compound, Pure-Init Lean 4}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Exact General-Product Complexity $g(4, 2) = 10$ for Block-Gram Multiplication in Lean 4}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Lab V1]}}
+\newcommand{\ProseTag}{\textsf{\scriptsize\color{TealAccent}[Prose / Control]}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Exact General-Product Complexity \texorpdfstring{$g(4, 2) = 10$}{g(4, 2) = 10} for Recursive\\[4pt]
+  Block-Gram Multiplication in Lean 4}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 19, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only) \quad $\cdot$ \quad DOI: \href{https://doi.org/10.5281/zenodo.25416093}{\texttt{10.5281/zenodo.25416093}}}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+Within the exact non-commutative arbitrary-block-size pure Gram model for computing $A A^\top$ (counting general block products $U_t V_t^\top$ with free transposes $V_t U_t^\top$ while leaving any finite number of recursive symmetric squares $W_m W_m^\top$ unrestricted, following Yang~\cite{Yang2026gram} and Hashimoto~\cite{Hashimoto2026gram}), Yang's skew-symmetrization signature method yields $g(4, 2) \ge 9$, while explicit strict-ternary constructions give $g(4, 2) \le 10$. This paper documents a complete, symmetry-free, pure-core \texttt{Lean~4.37.0} formalization (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $54$ Lean files, $141/141$ public theorems audited under strictly standard axioms) settling the exact general-product complexity
+\[
+  g(4, 2) = 10
+\]
+over every infinite field $F$ in which $-1$ is not a square (\nolinkurl{exactNoRootWith14})---and in particular over every ordered field (\nolinkurl{exactOrderedWith14}) and $\Q$ (\texttt{exactRat})---paired with a kernel-checked strict-ternary $(10, 14)$ upper certificate (\texttt{scheme42With14}, \nolinkurl{scheme42With14_ternary}) over $\Z$ that casts to every commutative ring. The lower bound proceeds purely over $F$ without algebraic closures, spectral theory, or symmetry hypotheses on the summands: generic column mixing and quadratic saturation of the mixed second compound $C_2(B) = P Q^\top$ force $\dim N = 3$ and injectivity of $\operatorname{Sym}^2 N \to \operatorname{Mat}_6(F)$; an elementary wedge-pairing and three-opposite-pair incidence lemma diagonalizes all mixed blocks simultaneously over $F$; repeated projective directions form a spanning tree of $K_4$; and both spanning-tree shapes (Star and Path) force a product of three elements of the form $-a^2$ to equal a nonzero square, contradicting $\forall x \in F,\; x^2 \neq -1$. Over fields of characteristic $\neq 2$ containing $\sqrt{-1}$ (such as $\Q(i)$), explicit nine-product schemes exist, demonstrating sharpness of the non-square hypothesis.
+\end{abstract}
+
+\begin{epistemicbox}{Dual-ISA Verification Status, Exact Scope Boundaries, and Attribution (Version \texttt{1.0.0})}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Dual-ISA Verification Status \LeanTag:} Independently verified across both \texttt{x86\_64} and \texttt{aarch64} with official \texttt{Lean~4.37.0} (\texttt{SHA256SUMS} \texttt{73f8b039\ldots}, $62/62$ files strict OK): clean builds with $0$ errors and $0$ warnings on both ISAs, fresh kernel replay (\texttt{leanchecker -{}-fresh GramObstructions}) passing on both ISAs, $141/141$ actual public theorems depending strictly on standard axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, digest-for-digest identical \texttt{pp.all} statement freeze across both ISAs (\texttt{30d0384e\ldots}), $10/10$ type-ascribed headline probes passing on both ISAs, $6/6$ false source mutants killed plus $1/1$ add-only true control passing, and an independent clean-room verifier confirming all $1{,}024/1{,}024$ ordered symbolic coefficients ($16 \times 64$), $816/816$ strict-ternary entries ($132$ nonzero), non-commuting $3 \times 3$ block tests, and single-sign perturbation rejection on both ISAs.
+  \item \textbf{Exact Scope Limits (What Is and Is Not Proved):} (a)~\textbf{General products only in the exact pure Gram model:} exact decompositions with arbitrary field coefficients for the lower bound and any finite number of recursive squares; \textbf{no} square-count optimality ($q = 14$ is an upper certificate, not proved minimal), \textbf{no} $4 \times 4$ result ($g(4, 4) \in \{17, 18\}$ remains open), \textbf{no} characteristic~$2$ lower bound, \textbf{no} border-rank obstruction, and \textbf{no} numerical-stability or runtime claim. (b)~\textbf{Field scope:} proved over every infinite field $F$ (expressed via explicit list avoidance \texttt{avoid}) with $\forall x \in F,\; x^2 \neq -1$ (\nolinkurl{exactNoRootWith14}), hence every ordered field (\nolinkurl{exactOrderedWith14}) and $\Q$ (\texttt{exactRat}); false without \texttt{ns} over fields of characteristic $\neq 2$ containing $\sqrt{-1}$ (e.g.\ $\Q(i)$). (c)~\textbf{Prose / external boundary \ProseTag:} coefficient-model $\leftrightarrow$ block-algorithm equivalence for the \texttt{C42} bridge and the $\Q(i)$ nine-product sharpness control are prose / external checks outside Lean.
+  \item \textbf{Credits, Provenance, and Priority:} Yang~\cite{Yang2026gram} introduced the block-Gram skew reduction (Lemma~4.1) and signature lower bound $g(4, 2) \ge 9$, so the lower-bound contribution here is the sharp $+1$ step from $9$ to $10$. Hashimoto~\cite{Hashimoto2026gram} formulated involutive obstructions motivating the pure Gram model; related skew-symmetric rank and bilinear-complexity work includes Abo--Wan~\cite{AboWan2013}, Daleo--Hauenstein--Oeding~\cite{DaleoHauensteinOeding2014}, Dumas--Pernet--Sedoglavic~\cite{Dumas2023adjoint}, Khoruzhii--Gel{\ss}--Pokutta~\cite{Khoruzhii2025flip}, and Artin--Schreier~\cite{ArtinSchreier1927} on formally real fields. Keven Crick authored the \texttt{GramObstructions} framework and $(10, 18)$ scheme and, separately, the strict-ternary $(10, 14)$ table (\texttt{Gram42.Table.ten}, transcribed into \texttt{Unified42.lean}). For the lower-bound proof, the framework, saturation, partner, and cut components reflect independent concurrent development, while the \texttt{ConnectedSupport} integration followed inspection of selected source excerpts (not a fully blind replication). \textbf{Priority is unassessed.}
+\end{itemize}
+\end{epistemicbox}
+
+\section{Model, Main Theorem, and Field Dichotomy}
+\label{sec:main}
+
+Let $F$ be a field and let $A = (A_{r,c})$ be a $4 \times 2$ block matrix of non-commuting $d \times d$ blocks. A \texttt{GramScheme F 4 2 g q} expresses every entry $(A A^\top)_{r, s} = A_{r, 0} A_{s, 0}^\top + A_{r, 1} A_{s, 1}^\top$ using $g$ general bilinear products $U_t V_t^\top$ (with free transposes $V_t U_t^\top$) and $q$ recursive symmetric squares $W_m W_m^\top$. By skew-symmetrization (Yang~\cite{Yang2026gram}, Lemma~4.1; formalized as \texttt{GramScheme.toSkewDecomp}), every recursive square vanishes and any $g$-product scheme produces $g$ simple bivectors in $\Lambda^2(F^4 \oplus F^4)$ whose span contains the $6$-dimensional diagonal skew subspace $W = \{\operatorname{diag}(M, M) : M \in \Lambda^2(F^4)\}$.
+
+\begin{theorem}[Exact Complexity $g(4, 2) = 10$ with Strict-Ternary $(10, 14)$ Certificate \LeanTag{}]
+\label{thm:main}
+In \texttt{GramObstructions.C42} (pure-core \texttt{Lean~4.37.0}~\cite{MouraUllrich2021}, \texttt{Init} only):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Strict-Ternary $(10, 14)$ Upper Certificate (\texttt{scheme42With14}, \nolinkurl{scheme42With14_ternary}):} There exists an explicit integer scheme \texttt{scheme42With14 : GramScheme Int 4 2 10 14} with all $816$ table entries in $\{-1, 0, 1\}$ ($132$ nonzero), kernel-checked by \texttt{checkIntGramValid} across all $1{,}024$ ordered letter-pair coefficients ($16$ output blocks $\times$ $64$ ordered pairs) and casting via \texttt{GramScheme.ofInt} to every commutative ring $R$.
+  \item \textbf{Infinite Non-Square $-1$ Dichotomy (\nolinkurl{exactNoRootWith14}, \texttt{exactNoRoot}):} For every field $F$ satisfying finite-list avoidance ($\forall l : \mathrm{List}\,F,\; \exists x : F,\; x \notin l$) and $\forall x : F,\; x^2 \neq -1$,
+  \[
+    \mathrm{Nonempty}\,(\texttt{GramScheme F 4 2 10 14}) \;\land\; \forall g\, q,\; \texttt{GramScheme F 4 2 g q} \to 10 \le g.
+  \]
+  \item \textbf{Ordered Fields and Rationals (\nolinkurl{exactOrderedWith14}, \texttt{exactOrdered}, \texttt{exactRat}, \texttt{exactGround}):} Every ordered field $F$ (and in particular $\Q$ and $\R$; cf.\ Artin--Schreier~\cite{ArtinSchreier1927}) satisfies both hypotheses, giving exact $g(4, 2) = 10$ over every ordered field across all finite square budgets $q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sharpness Over Fields Containing $\sqrt{-1}$ \ProseTag{}]
+Over any field of characteristic $\neq 2$ containing $i$ with $i^2 = -1$ (e.g.\ $\Q(i)$ or $\mathbb{C}$), taking $(x, y) \wedge (z, t)$ with $x = e_a, z = i e_b, t = e_a, y = -i e_b$ on all six edges $ab$ of $K_4$ plus the opposite phase on any spanning tree gives nine linearly independent simple bivectors spanning $W$ (confirming necessity of $\forall x,\; x^2 \neq -1$; characteristic~$2$ is not addressed).
+\end{remark}
+
+\section{Architecture of the Descent-Free Mixed-Compound Proof}
+\label{sec:proof}
+
+Every step of the lower bound (\texttt{noFrame} $\Rightarrow$ \texttt{exactNoRoot}) is formalized elementarily over $F$ without algebraic closures, spectral theory, or symmetry assumptions on the summands:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Mixed Second Compound and Generic Mixing (\texttt{blocks}, \texttt{compound}, \texttt{mix}):} Writing each simple bivector $(x, y) \wedge (z, t)$ in $4 \times 4$ blocks $(P, B; -B^\top, Q)$ with $P = x \wedge z$, $Q = y \wedge t$, $B = x t^\top - z y^\top$, Cauchy--Binet gives the sign-free identity
+  \[
+    C_2(B) = P Q^\top.
+  \]
+  Applying column mixing $(x, y) \mapsto (x + s y, -s x + y)$ scales $W$ by $1 + s^2 \neq 0$ (since $s^2 \neq -1$) and uses finite-list avoidance to ensure that on every generator either $P = Q = 0$ or both $P \neq 0$ and $Q \neq 0$.
+  \item \textbf{Quadratic Saturation and Six Projective Directions (\texttt{saturate}, \texttt{threeSpace}, \texttt{directions}, \texttt{monProportional}):} Extracting six generators whose $P_i$ form a basis of $\Lambda^2 F^4$ yields six linearly independent compounds $P_i Q_i^\top \in \operatorname{im}(\operatorname{Sym}^2 N \to \operatorname{Mat}_6(F))$. Since $\dim N \le 9 - 6 = 3$ and $\dim \operatorname{Sym}^2 N = 6$, this forces $\dim N = 3$, $\dim S = 9$, $\ker(B|_S) = W$, a well-defined linear map $D : N \to \Lambda^2 F^4$ with $D(B) = P - Q$, injectivity on symmetric squares (excluding $B = 0$ and $P = Q = 0$ for all nine generators), a matching basis $\{Q_1, \dots, Q_6\}$, and exactly six projective mixed directions among the nine generators.
+  \item \textbf{Elementary Wedge-Pairing Diagonalization Over $F$ (\texttt{wedgePair}, \texttt{partnerExists}, \texttt{partnerUnique}, \texttt{incidence}, \texttt{simultaneous}):} Using the nondegenerate wedge pairing $[u, v]$ on $\Lambda^2 F^4$ and the dual basis $t_i$ of $Q_i$, the identity $q_i(B)\, q_j(B)\, [P_i, P_j] = \det(B)\, [t_i, t_j]$ evaluated on lines $B_i + s B_j$ proves that each plane $L_i = \operatorname{im}(P_i)$ has a unique opposite partner ($[P_i, P_j] \neq 0 \iff L_i \cap L_j = \{0\}$). The three-opposite-pair incidence lemma forces the six planes to be the six coordinate pair-planes of four $F$-lines, and checking $B + s B_0$ simultaneously diagonalizes all $B \in N$ as $B = \sum_{a=1}^4 l_a e_a f_a^\top$ on the hyperplane $\sum_{a=1}^4 l_a = 0$.
+  \item \textbf{Spanning-Tree Cut and Star/Path Contradictions (\texttt{edgeCut}, \texttt{treeCut}, \texttt{connectedSupport}, \texttt{noStar}, \texttt{noPath}):} Rank-two matrices in $N$ are precisely the six edge matrices $B_{ij} = e_i f_i^\top - e_j f_j^\top$ ($i < j$) satisfying $C_2(B_{ij}) = -E_{ij} F_{ij}^\top$, whence $P = a E_{ij}$, $Q = -a^{-1} F_{ij}$, and $D(B_{ij}) = a E_{ij} + a^{-1} F_{ij}$. At most two independent generators can lie over any edge (forcing $F E_{ij} = F F_{ij}$ on repeated edges), so exactly three edges $T$ repeat twice each. Independence of $\{B_e : e \in T\}$ forces $T$ to be a spanning tree of $K_4$ (either Star or Path), giving $D(N) \subset U = \operatorname{span}\{E_{ij} : ij \in T\}$ and $F_{ij} \equiv -a^2 E_{ij} \pmod U$ on the three single edges. Both tree shapes force three ratios $d_a d_b = -a_{ab}^2$ around a triangle, making $(d_a d_b d_c)^2 = -(a_{ab} a_{bc} a_{ca})^2$, contradicting $\forall x \in F,\; x^2 \neq -1$.
+\end{enumerate}
+
+\section{Strict-Ternary \texorpdfstring{$(10, 14)$}{(10, 14)} Upper Certificate}
+\label{sec:upper}
+
+In \nolinkurl{GramObstructions/Unified42.lean}, \texttt{scheme42With14} transcribes Keven Crick's $(10, 14)$ table (\texttt{Gram42.Table.ten}, improving by four recursive squares on the earlier $(10, 18)$ scheme while keeping the optimal $10$ general products): four products compute $A_{i, 0} A_{i, 1}^\top$ ($i = 0, \dots, 3$), six edge products compute $(A_{i, 0} + A_{j, 1})(A_{j, 0} - A_{i, 1})^\top$ ($0 \le i < j \le 3$), and fourteen squares compute $A_{i, 0} A_{i, 0}^\top$, $A_{i, 1} A_{i, 1}^\top$, and $(A_{i, 1} + A_{j, 1})(A_{i, 1} + A_{j, 1})^\top$. All $816$ entries lie in $\{-1, 0, 1\}$ ($132$ nonzero), verified both inside the Lean kernel (\nolinkurl{scheme42With14_ternary}, \texttt{tableValid}) and by an independent clean-room verifier across all $1{,}024$ ordered letter-pair coefficients and non-commuting $3 \times 3$ block evaluations.
+
+\clearpage
+\appendix
+\section{Claim-to-Artifact Traceability Map}
+\label{app:trace}
+
+\begin{table}[!htbp]
+\centering
+\caption{Traceability mapping every headline claim in this draft to its audited declarations in \nolinkurl{GramObstructions.C42} (\texttt{Audit.lean}: $141/141$ public theorems strictly standard-axiom; dual-ISA \texttt{x86\_64} + \texttt{aarch64} verification $8/8$ \texttt{PASS}, identical \texttt{pp.all} freeze \texttt{30d0384e\ldots}, $6/6$ false mutants killed + $1$ true control, $1{,}024/1{,}024$ exact clean-room check on \texttt{73f8b039\ldots}).}
+\label{tab:trace}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper Claim} & \textbf{Status} & \textbf{Exact \texttt{GramObstructions.C42} Declarations} \\
+\midrule
+Thm.~\ref{thm:main}(1) ($(10, 14)$ table) & \LeanTag & \texttt{scheme42With14}, \nolinkurl{scheme42With14_ternary} (plus independent $1{,}024/1{,}024$ symbolic + ternary + sign-perturbation clean-room check) \\
+\rowcolor{RowShade}
+Thm.~\ref{thm:main}(2)--(3) ($g(4,2) = 10$) & \LeanTag & \nolinkurl{exactNoRootWith14}, \nolinkurl{exactOrderedWith14}, \texttt{exactNoRoot}, \texttt{exactOrdered}, \texttt{exactRat}, \texttt{exactGround}, \texttt{orderedGround}, \texttt{rationalGround}, \texttt{noFrame} \\
+\S\ref{sec:proof}(1)--(2) (Compound \& saturation) & \LeanTag & \texttt{blocks}, \texttt{compound}, \texttt{mix}, \texttt{saturate}, \texttt{threeSpace}, \texttt{directions}, \texttt{monProportional}, \texttt{interpolation}, \texttt{rowDirections} \\
+\rowcolor{RowShade}
+\S\ref{sec:proof}(3) (Descent-free diag.) & \LeanTag & \texttt{wedgePair}, \texttt{partnerExists}, \texttt{partnerUnique}, \texttt{opposites}, \texttt{incidence}, \texttt{lastPair}, \texttt{simultaneous}, \texttt{diagParam}, \texttt{diagonal} \\
+\S\ref{sec:proof}(4) (Tree cut \& signs) & \LeanTag & \texttt{edgeCut}, \texttt{treeCut}, \texttt{connectedSupport}, \texttt{differenceLaw}, \texttt{treeDiagonal}, \texttt{noStar}, \texttt{noPath} \\
+\rowcolor{RowShade}
+Rem.~1.2 ($\Q(i)$ 9-prod.\ control) & \ProseTag & Prose / external control (\texttt{Proof.md}; coefficient-model $\leftrightarrow$ block equivalence also prose) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

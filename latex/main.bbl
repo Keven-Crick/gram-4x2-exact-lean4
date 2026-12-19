@@ -1,0 +1,56 @@
+\begin{thebibliography}{1}
+
+\bibitem{AboWan2013}
+Hirotachi Abo and Jia Wan.
+\newblock On {Waring's} problem for systems of skew-symmetric forms.
+\newblock {\em Linear Algebra and its Applications}, 439:2330--2349, 2013.
+\newblock \url{https://doi.org/10.1016/j.laa.2013.06.037}.
+
+\bibitem{ArtinSchreier1927}
+Emil Artin and Otto Schreier.
+\newblock Algebraische {Konstruktion} reeller {K\"orper}.
+\newblock {\em Abhandlungen aus dem Mathematischen Seminar der Universit\"at
+  Hamburg}, 5:85--99, 1927.
+\newblock \url{https://doi.org/10.1007/BF02952512}.
+
+\bibitem{DaleoHauensteinOeding2014}
+Noah~S. Daleo, Jonathan~D. Hauenstein, and Luke Oeding.
+\newblock Computations and equations for {Segre--Grassmann} hypersurfaces.
+\newblock arXiv:1408.2105v3, \url{https://arxiv.org/abs/1408.2105}, August
+  2014.
+
+\bibitem{MouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+\newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Dumas2023adjoint}
+Jean-Guillaume Dumas, Cl{\'e}ment Pernet, and Alexandre Sedoglavic.
+\newblock Some fast algorithms multiplying a matrix by its adjoint.
+\newblock {\em Journal of Symbolic Computation}, 115:285--315, 2023.
+\newblock See also ISSAC 2020, arXiv:2001.04109v4,
+  \url{https://doi.org/10.1016/j.jsc.2022.08.009}.
+
+\bibitem{Hashimoto2026gram}
+Katsutoshi Hashimoto.
+\newblock Non-commutative block recursion, involutive obstructions, and
+  bilinear complexity of structured matrix multiplication.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24715241}, December 2026.
+
+\bibitem{Khoruzhii2025flip}
+Kirill Khoruzhii, Patrick Gel{\ss}, and Sebastian Pokutta.
+\newblock Faster algorithms for structured matrix multiplication via flip graph
+  search.
+\newblock arXiv:2511.10786v2 (ISSAC 2026),
+  \url{https://arxiv.org/abs/2511.10786}, November 2025.
+
+\bibitem{Yang2026gram}
+Kisu Yang.
+\newblock A faster algorithm and a lower bound for multiplying a real matrix by
+  its transpose.
+\newblock arXiv:2612.24224v1, \url{https://arxiv.org/abs/2612.24224}, December
+  2026.
+
+\end{thebibliography}
